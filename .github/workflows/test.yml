@@ -1,0 +1,29 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate tests (offline, no AI calls)
+        run: python3 workspace/tools/test_studio.py
+      - name: Installer on a fresh Ubuntu 24.04 (everything except the sign-ins)
+        run: sudo env STUDIO_CI=1 KIT_LOCAL="$PWD" bash install.sh
+      - name: Check what the installer left behind
+        run: |
+          set -x
+          test -x /home/studio/.local/bin/claude
+          test -x /home/studio/.local/bin/codex
+          sudo -u studio -H /home/studio/.local/bin/claude --version
+          sudo -u studio -H /home/studio/.local/bin/codex --version
+          test -f /home/studio/studio/AGENTS.md
+          test -f /home/studio/studio/.claude/settings.json
+          sudo -u studio -H git -C /home/studio/studio log --oneline | head -1
+          sudo cat /home/studio/.claude/settings.json
+          python3 setup/pty_run.py sh -c 'test -t 1 && echo tty-ok' < /dev/null | grep tty-ok
+          command -v studio-setup studio-doctor
+      - name: Re-running the installer changes nothing the user made
+        run: |
+          echo "his notes" | sudo tee -a /home/studio/studio/VOICE.md >/dev/null
+          sudo env STUDIO_CI=1 KIT_LOCAL="$PWD" bash install.sh
+          grep -q "his notes" /home/studio/studio/VOICE.md

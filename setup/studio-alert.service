@@ -1,0 +1,8 @@
+[Unit]
+Description=Tell him on Telegram that Studio stopped and could not restart itself
+
+[Service]
+Type=oneshot
+User=studio
+Environment=HOME=/home/studio
+ExecStart=/bin/bash /home/studio/studio/tools/send.sh --text "Studio stopped and could not restart itself. The usual cause is an expired sign-in. Open Termius, connect to the server and type: studio-setup"

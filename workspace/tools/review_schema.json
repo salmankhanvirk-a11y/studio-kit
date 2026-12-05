@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["no_factual_claims", "claims", "not_checked", "summary"],
+  "properties": {
+    "no_factual_claims": {"type": "boolean"},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["location", "claim", "verdict", "source_url", "evidence", "source_date",
+                     "event_date", "quote_attribution", "context", "original_source", "primary"],
+        "properties": {
+          "location": {"type": "string"},
+          "claim": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["SUPPORTED", "WRONG", "OUTDATED", "UNSUPPORTED",
+                                                 "MISLEADING", "QUOTE_UNVERIFIED", "OPINION"]},
+          "source_url": {"type": "string"},
+          "evidence": {"type": "string"},
+          "source_date": {"type": "string"},
+          "event_date": {"type": "string"},
+          "quote_attribution": {"type": "string"},
+          "context": {"type": "string"},
+          "original_source": {"type": "string"},
+          "primary": {"type": "boolean"}
+        }
+      }
+    },
+    "not_checked": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  }
+}

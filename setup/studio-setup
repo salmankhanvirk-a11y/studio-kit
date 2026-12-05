@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# studio-setup: start or RESUME the setup wizard, and later the way to fix anything that broke.
+# The wizard runs inside tmux, so when Android puts the SSH app to sleep (for example while you sign
+# in on the browser) the wizard keeps waiting. Reconnect and type studio-setup to pick it up again.
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+if [ -n "${TMUX:-}" ]; then
+    exec bash /opt/studio-kit/setup/wizard.sh "$@"
+fi
+exec tmux new-session -A -s studio-setup "bash /opt/studio-kit/setup/wizard.sh $*; echo; read -r -p 'Press Enter to close the wizard. ' _"

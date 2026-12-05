@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# studio-doctor: a plain-words health check of the studio. Changes nothing.
+# To FIX what it finds, type:  studio-setup
+exec sudo -u studio -H bash -c 'cd /home/studio/studio && bash tools/doctor.sh "$@"' _ "$@"

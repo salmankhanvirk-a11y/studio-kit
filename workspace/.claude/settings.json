@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "cat \"$CLAUDE_PROJECT_DIR/CONTRACT.md\"" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/post_status.py\" --hook" } ] }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash tools/*)",
+      "Bash(python3 tools/*)",
+      "Bash(cp -r posts/*)",
+      "Bash(ls *)",
+      "Bash(cat *)"
+    ]
+  }
+}

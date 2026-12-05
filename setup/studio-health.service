@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily studio health check (messages him on Telegram only if something is wrong)
+
+[Service]
+Type=oneshot
+User=studio
+Environment=HOME=/home/studio
+WorkingDirectory=/home/studio/studio
+ExecStart=/bin/bash /home/studio/studio/tools/doctor.sh --notify
+SuccessExitStatus=1
